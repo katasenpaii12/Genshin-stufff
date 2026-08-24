@@ -1,0 +1,78 @@
+
+body {
+    font-family: sans-serif;
+    background: #1a1a2e;
+    color: white;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+h1 { text-align: center; margin-bottom: 30px; }
+
+.cache-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.cache-item {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.cache-item img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.char-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-delete {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-refresh {
+    background: #3b82f6;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.stats {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    color: #94a3b8;
+}
+
+.btn-visit {
+    background: #10b981;
+    color: white;
+}

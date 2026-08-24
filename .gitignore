@@ -1,0 +1,26 @@
+# Python bytecode (nobody needs this)
+__pycache__/
+
+# API keys -- NEVER push these to GitHub
+ai_config.json
+
+# Runtime caches (regenerated automatically)
+trivia_cache.json
+gif_cache.json
+characters_cache.json
+view_counts.json
+
+# Uploaded fan art images (too big for Git, handled by the server)
+uploads/*
+!uploads/.gitkeep
+
+# Old/scratch files
+templates/old/
+genhin_fet.py
+test_ai.py
+list_models.py
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

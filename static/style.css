@@ -1,0 +1,616 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    padding: 40px 0;
+}
+
+h1 {
+    font-size: 3rem;
+    background: linear-gradient(90deg, #72d4fa, #b08fc2, #ef9a5c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 1.2rem;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 30px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.character-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    text-decoration: none;  /* ADD THIS - removes underline */
+    color: inherit;  /* ADD THIS - inherits text color */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.card-link:hover .char-icon {
+    transform: scale(1.1);
+}
+
+.char-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.char-icon:hover {
+  transform: scale(1.1);
+}
+
+.char-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.vision-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 5px;
+}
+
+.vision-Anemo { background: rgba(128, 203, 196, 0.3); color: #80cbc4; }
+.vision-Pyro { background: rgba(239, 154, 92, 0.3); color: #ef9a5c; }
+.vision-Electro { background: rgba(176, 143, 194, 0.3); color: #b08fc2; }
+.vision-Cryo { background: rgba(114, 212, 250, 0.3); color: #72d4fa; }
+.vision-Hydro { background: rgba(114, 212, 253, 0.3); color: #72d4fd; }
+.vision-Geo { background: rgba(255, 215, 128, 0.3); color: #ffd780; }
+.vision-Dendro { background: rgba(165, 207, 131, 0.3); color: #a5cf83; }
+
+.rarity {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #64748b;
+    margin-top: 50px;
+}
+
+/* Weapon Text */
+.weapon-text {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* No Results Message */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    margin: 40px 0;
+}
+
+.no-results p {
+    font-size: 1.3rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.reset-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+/* ========== PHASE 2 REVISED: Controls Row ========== */
+
+/* Controls Row - Search + Dropdowns Side by Side */
+.controls-row {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Search Wrapper (for positioning dropdown) */
+.search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-wrapper input:focus {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.08);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
+}
+
+/* Dropdown Menu */
+.search-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    margin-top: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Dropdown Items */
+.dropdown-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: rgba(99, 102, 241, 0.15);
+}
+
+.dropdown-icon {
+    font-size: 1.5rem;
+}
+
+.dropdown-name {
+    font-weight: 600;
+    color: #ffffff;
+    flex: 1;
+}
+
+.dropdown-vision {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Filter Dropdowns (Select Boxes) */
+.filter-dropdown {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    outline: none;
+    cursor: pointer;
+    min-width: 160px;
+    transition: all 0.3s ease;
+    appearance: none; /* Remove default arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 24px;
+    padding-right: 40px;
+}
+
+/* Make dropdown OPTIONS visible (the list that appears when you click!) */
+.filter-dropdown option {
+    background: #1e293b;  /* Dark background for options */
+    color: #ffffff;       /* White text */
+    padding: 10px;
+}
+
+.filter-dropdown:hover,
+.filter-dropdown:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .controls-row {
+        flex-direction: column;
+    }
+    
+    .search-wrapper {
+        width: 100%;
+    }
+    
+    .filter-dropdown {
+        width: 100%;
+    }
+}
+
+/* Reset All Button */
+.reset-all-btn {
+    padding: 14px 24px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: 2px solid rgba(99, 102, 241, 0.5);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+    color: #818cf8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+.reset-all-btn:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+.reset-all-btn:active {
+    transform: scale(0.95);
+}
+
+/* ========== RANDOM CHARACTER BUTTON ========== */
+
+.random-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 35px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899);
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.3rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.random-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.random-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.random-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(239, 68, 68, 0.4);
+}
+
+.random-subtitle {
+    font-size: 0.85rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Spinning animation on hover */
+.random-btn:hover .random-subtitle::after {
+    content: ' 🎰';
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ========== 🌌 PRETTY 404 PAGE ========== */
+
+.not-found-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.nf-emoji {
+    font-size: 4rem;
+    animation: nfFloat 4s ease-in-out infinite;
+}
+
+@keyframes nfFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-15px) rotate(3deg); }
+}
+
+.nf-code {
+    font-size: 7rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 10px 0;
+    /* Gradient text trick (same as the home page h1) */
+    background: linear-gradient(90deg, #72d4fa, #b08fc2, #ef9a5c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* text-shadow is invisible on gradient text - filter: drop-shadow is the trick! */
+    animation: nfPulse 3s ease-in-out infinite;
+}
+
+@keyframes nfPulse {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(114, 212, 250, 0.2)); }
+    50%      { filter: drop-shadow(0 0 30px rgba(176, 143, 194, 0.45)); }
+}
+
+.nf-title {
+    font-size: 1.4rem;
+    margin: 15px 0 8px;
+    color: #e2e8f0;
+}
+
+.nf-sub {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.nf-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nf-btn {
+    padding: 14px 28px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.nf-btn-primary {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.nf-btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.45);
+}
+
+.nf-btn-secondary {
+    border: 2px solid rgba(245, 158, 11, 0.5);
+    color: #fbbf24;
+}
+
+.nf-btn-secondary:hover {
+    background: rgba(245, 158, 11, 0.15);
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   ✨ GLOW-UP LAYER (Milestone 5)
+   Improvements layered ON TOP of the original
+   design - nothing above was deleted!
+   ========================================== */
+
+/* --- #1 FONTS: Inter for text, Rajdhani for headings --- */
+:root {
+    --font-body: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    --font-display: 'Rajdhani', 'Inter', sans-serif;
+}
+
+body { font-family: var(--font-body); }
+
+h1, h2, h3, h4, .section-title, .modal-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.5px;
+}
+
+/* --- #2 DEEPER BACKGROUND: dim light-source glow behind the cards --- */
+body {
+    background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent 70%),
+        linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    background-attachment: fixed;
+}
+
+/* --- #3 NEON: stronger hover bloom on character cards --- */
+.character-card:hover {
+    box-shadow:
+        0 0 35px rgba(99, 102, 241, 0.35),
+        0 20px 40px rgba(0, 0, 0, 0.35);
+    border-color: rgba(129, 140, 248, 0.6);
+}
+
+/* Soft neon bloom under the big home title (gradient text needs filter, not text-shadow) */
+h1 {
+    filter: drop-shadow(0 4px 25px rgba(114, 212, 250, 0.25));
+}
+
+/* --- #4 ALIVE: cards cascade in on load (pure CSS stagger) --- */
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(25px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.character-card {
+    animation: cardIn 0.45s ease backwards;
+}
+
+/* Every 10th position repeats the wave - keeps 92 cards feeling light */
+.character-card:nth-child(10n+1) { animation-delay: 0.05s; }
+.character-card:nth-child(10n+2) { animation-delay: 0.10s; }
+.character-card:nth-child(10n+3) { animation-delay: 0.15s; }
+.character-card:nth-child(10n+4) { animation-delay: 0.20s; }
+.character-card:nth-child(10n+5) { animation-delay: 0.25s; }
+.character-card:nth-child(10n+6) { animation-delay: 0.30s; }
+.character-card:nth-child(10n+7) { animation-delay: 0.35s; }
+.character-card:nth-child(10n+8) { animation-delay: 0.40s; }
+.character-card:nth-child(10n+9) { animation-delay: 0.45s; }
+.character-card:nth-child(10n)   { animation-delay: 0.50s; }
+
+/* --- #5 GRAIN: faint film texture over everything (the premium secret) --- */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;   /* invisible shield: looks like texture, clicks right through */
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   ✨ GLOW-UP LAYER 2 (quick wins + live bg)
+   ========================================== */
+
+/* --- Custom scrollbar (Chrome/Edge + Firefox) --- */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #12132b; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    border-radius: 10px;
+    border: 3px solid #12132b;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #818cf8, #a78bfa);
+}
+html { scrollbar-color: #6366f1 #12132b; scrollbar-width: thin; }
+
+/* --- Themed text selection --- */
+::selection { background: rgba(99, 102, 241, 0.5); color: white; }
+
+/* --- Button press squish (active beats hover transforms, hence !important) --- */
+.random-btn:active, .reset-all-btn:active, .reset-btn:active,
+.gallery-trigger-btn:active, .toggle-btn:active, #chat-send-btn:active,
+.trivia-reroll-btn:active, .nf-btn:active, .action-btn:active, .upload-btn:active {
+    transform: scale(0.95) !important;
+    transition-duration: 0.05s;
+}
+
+/* --- Images fade in softly instead of popping --- */
+img { animation: imgFadeIn 0.6s ease; }
+@keyframes imgFadeIn { from { opacity: 0; } }
+
+/* --- LIVE background: slowly drifting gradient (home, gallery, upload, 404) --- */
+body:not(.char-page) {
+    background:
+        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(56, 189, 248, 0.25), transparent 70%),
+        linear-gradient(135deg, #030712 0%, #0f172a 35%, #1e1b4b 70%, #064e3b 100%);
+    background-size: 200% 200%, 400% 400%;
+    background-attachment: scroll;
+    animation: bgDrift 18s ease-in-out infinite;
+}
+
+@keyframes bgDrift {
+    0%, 100% { background-position: 0% 0%, 0% 50%; }
+    50%      { background-position: 100% 20%, 100% 50%; }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GIF Cache Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cache_admin.css') }}">
+</head>
+<body>
+    <h1>🎬 GIF Cache Manager</h1>
+    
+    <div class="stats">
+        Total Cached: {{ cache|length }} characters
+    </div>
+    
+    <div class="cache-grid">
+        {% for char_id, gif_url in cache.items() %}
+        <div class="cache-item">
+            <div class="char-name">{{ char_id }}</div>
+            <img src="{{ gif_url }}" alt="{{ char_id }} GIF">
+            <div class="actions">
+              
+                <a href="/character/{{ char_id }}" style="text-decoration: none;">
+                  <button type="button" class="btn-visit">👁️ View Page</button>
+                </a>
+                <form action="/admin/cache/{{ char_id }}/refresh" method="post">
+                    <button type="submit" class="btn-refresh">🔄 New GIF</button>
+                </form>
+                <form action="/admin/cache/{{ char_id }}/delete" method="post"
+                      onreturn="return confirm('Delete this GIF?')">
+                    <button type="submit" class="btn-delete">🗑️ Delete</button>
+                </form>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/" style="color: #60a5fa;">← Back to App</a>
+    </div>
+</body>
+</html>

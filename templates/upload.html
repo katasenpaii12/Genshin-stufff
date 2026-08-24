@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Upload Fan Art | Genshin Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='upload.css') }}">
+</head>
+<body>
+    
+    <div class="upload-container">
+        <h1>🎨 Upload Fan Art</h1>
+        <p class="subtitle">Share your Genshin Impact creations with the community!</p>
+        
+        {% if message %}
+        <div class="success-message show">
+            <h2 style="color: #4ade80; margin-bottom: 10px;">✅ {{ message }}</h2>
+            {% if preview_url %}
+            <img src="{{ preview_url }}" alt="Your artwork" class="preview-img show">
+            {% endif %}
+            <p style="margin-top: 15px;">
+                <a href="/gallery" style="color: #60a5fa;">🖼️ View in Gallery</a> | 
+                <a href="/" style="color: #60a5fa;">🏠 Back Home</a>
+            </p>
+        </div>
+        {% endif %}
+        
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            
+            <!-- Artwork Image -->
+            <div class="form-group">
+                <label for="artwork">🖼️ Your Artwork *</label>
+                <input type="file" 
+                       id="artwork" 
+                       name="artwork" 
+                       accept="image/png, image/jpeg, image/gif, image/webp"
+                       required
+                       onchange="previewFile(this)">
+                <small style="color: #64748b; font-size: 0.85rem;">
+                    PNG, JPG, GIF or WebP (Max 5MB)
+                </small>
+                
+                <!-- Preview -->
+                <img id="preview" class="preview-img" alt="Preview">
+            </div>
+            
+            <!-- Title -->
+            <div class="form-group">
+                <label for="title">📝 Title *</label>
+                <input type="text" 
+                       id="title" 
+                       name="title" 
+                       placeholder="e.g., Hu Tao's Midnight Mischief"
+                       required
+                       maxlength="100">
+            </div>
+            
+            <!-- Character Selection -->
+            <div class="form-group">
+                <label for="character">🎭 Character *</label>
+                <select id="character" name="character" required>
+                    <option value="">-- Select Character --</option>
+                    <!-- Options populated by Python! -->
+                    {% for char in characters %}
+                    <option value="{{ char.id }}">
+                        {{ char.name }} ({{ char.vision }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">💬 Description (Optional)</label>
+                <textarea 
+                    id="description" 
+                    name="description" 
+                    placeholder="Tell us about your artwork..."
+                    maxlength="500"></textarea>
+            </div>
+            
+            <!-- Artist Name -->
+            <div class="form-group">
+                <label for="artist">👤 Your Name / Alias</label>
+                <input type="text" 
+                       id="artist" 
+                       name="artist" 
+                       placeholder="Anonymous Artist"
+                       value="Anonymous">
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                🚀 Upload Artwork!
+            </button>
+        </form>
+        
+        <div class="nav-links">
+            <a href="/gallery">🖼️ View Gallery</a>
+            <a href="/">🏠 Home</a>
+            <a href="/random">🎲 Random Character</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='upload.js') }}"></script>
+</body>
+</html>

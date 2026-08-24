@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 {{ char.name }} - Genshin Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='character.css') }}">
+</head>
+<body class="char-page {{ char.vision.lower() }}-theme">
+    
+    <!-- Hero Section with ANIMATED Content -->
+    <div class="hero-section">
+    
+    <!-- 1. CUSTOM HERO (User Chosen from Gallery) -->
+    {% if char.custom_hero %}
+    <img src="/uploads/{{ char.custom_hero }}" 
+         alt="{{ char.name }} custom hero" 
+         class="hero-custom"
+         id="custom-hero-img">
+    
+    {% endif %}
+
+    <!-- 2. GIF FROM GIPHY (Animated!) -->
+    <img src="{{ char.gif }}" 
+         alt="{{ name }} animated" 
+         class="hero-gif"
+         id="gif-img"
+         onerror="
+            this.onerror = null;
+            this.style.display = 'none';
+            document.getElementById('portrait-img').style.display = 'block';
+            console.log('GIF failed, showing portrait');
+         ">
+    
+     <!-- Static Portrait (Fallback) -->
+    <img id="fallback-portrait" 
+         src="{{ char.portrait }}" 
+         alt="{{ char.name }}" 
+         class="hero-portrait {% if char.gif %}hidden-initially{% endif %}"
+         onerror="this.style.display='none'">
+    
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+        <a href="/" class="back-btn">← Back to All Characters</a>
+
+        {% if char.gif and not char.custom_hero %}
+            <div class="hero-toggle">
+                <button onclick="toggleHeroImage('gif')" id="btn-gif" class="toggle-btn active">
+                    🎬 Animation
+                </button>
+                <button onclick="toggleHeroImage('portrait')" id="btn-portrait" class="toggle-btn">
+                    🖼️ Portrait
+                </button>
+            </div>
+        {% endif %}
+        
+        <div class="char-header">
+            <h1 class="char-title">{{ char.name }}</h1>
+            {% if char.title %}
+            <p class="char-subtitle">{{ char.title }}</p>
+            {% endif %}
+            
+            <div class="char-meta">
+                <span class="vision-badge vision-{{ char.vision }}">
+                    {{ char.vision }}
+                </span>
+                <span class="rarity-badge">{{ '⭐' * char.rarity }}</span>
+                <span class="weapon-badge">🗡️ {{ char.weapon }}</span>
+            </div>
+
+            <!-- View Counter Badge -->
+            <div class="view-counter">
+                👁️ Viewed <strong>{{ char.views }}</strong> times
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Biography Section -->
+        <section class="info-section bio-section">
+            <h2 class="section-title"><i class="icon">📜</i> Biography</h2>
+            <div class="bio-content">
+                <p>{{ char.description }}</p>
+                
+                <div class="bio-stats">
+                    {% if char.birthday and char.birthday != '0000-00-00' %}
+                    <div class="stat-item">
+                        <span class="stat-label">Birthday</span>
+                        <span class="stat-value">{{ char.birthday }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if char.affiliation %}
+                    <div class="stat-item">
+                        <span class="stat-label">Affiliation</span>
+                        <span class="stat-value">{{ char.affiliation }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+        
+        <!-- AI Lore Trivia Section (Milestone 4!) -->
+        <section class="info-section trivia-section">
+            <h2 class="section-title"><i class="icon">💡</i> Lore Trivia <span class="ai-badge">AI</span></h2>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <button onclick="loadTrivia('{{ char.id }}')" 
+                        id="trivia-btn"
+                        class="gallery-trigger-btn">
+                    ✨ Reveal Lore Trivia
+                    <span class="btn-subtitle">AI-generated fun facts about {{ char.name }}!</span>
+                </button>
+            </div>
+            
+            <!-- The facts will appear here via JavaScript -->
+            <div id="trivia-box"></div>
+        </section>
+
+        <!-- AI Roleplay Chat Section (Milestone 4 - Step 3!) -->
+        <section class="info-section chat-section">
+            <h2 class="section-title"><i class="icon">💬</i> Talk with {{ char.name }} <span class="ai-badge">AI</span></h2>
+
+            <!-- The messages will appear here -->
+            <div class="chat-box" id="chat-box">
+                <div class="chat-welcome" id="chat-welcome">
+                    👋 Say something to {{ char.name }}!
+                </div>
+            </div>
+
+            <!-- Input row: text field + send button -->
+            <div class="chat-input-row">
+                <input type="text" id="chat-input"
+                       placeholder="Ask {{ char.name }} anything..."
+                       onkeydown="if (event.key === 'Enter') sendChatMessage('{{ char.id }}')">
+                <button onclick="sendChatMessage('{{ char.id }}')" id="chat-send-btn">Send 💌</button>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        {% if char.skills %}
+        <section class="info-section skills-section">
+            <h2 class="section-title"><i class="icon">⚔️</i> Talents & Skills</h2>
+            
+            <div class="skills-grid">
+                {% for skill in char.skills %}
+                <div class="skill-card">
+                    <div class="skill-icon">🎯</div>
+                    <h3 class="skill-name">{{ skill.name }}</h3>
+                    <span class="skill-type">{{ skill.type.replace('_', ' ').title() }}</span>
+                    <p class="skill-desc">{{ skill.description[:200] }}{% if skill.description|length > 200 %}...{% endif %}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+        
+        <!-- Constellations Section -->
+        {% if char.constellations %}
+        <section class="info-section constellations-section">
+            <h2 class="section-title"><i class="icon">✨</i> Constellations</h2>
+            
+            <div class="constellations-list">
+                {% for const in char.constellations %}
+                <div class="constellation-item">
+                    <span class="constellation-num">C{{ loop.index }}</span>
+                    <div class="constellation-info">
+                        <h4 class="constellation-name">{{ const.name }}</h4>
+                        <p class="constellation-desc">{{ const.description[:150] }}{% if const.description|length > 150 %}...{% endif %}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+        
+        <!-- Fan Art Gallery Section -->
+        <section class="info-section gallery-section">
+            <h2 class="section-title"><i class="icon">🖼️</i> Community Fan Art</h2>
+            
+            <div style="text-align: center; margin-bottom: 25px;">
+                <button onclick="openGalleryModal('{{ char.id }}')" 
+                        class="gallery-trigger-btn">
+                    🎨 Browse {{ char.name }}'s Fan Art Gallery
+                    <span class="btn-subtitle">Choose your favorite as hero image!</span>
+                </button>
+                
+                {% if char.custom_hero %}
+                <p style="margin-top: 15px; color: #94a3b8; font-size: 0.9rem;">
+                    ✨ Custom hero image is active!
+                </p>
+                {% endif %}
+            </div>
+            
+            <!-- Preview of current custom hero (if exists) -->
+            {% if char.custom_hero %}
+            <div class="current-custom-hero" style="
+                margin-top: 20px; 
+                padding: 15px; 
+                background: rgba(99, 102, 241, 0.1); 
+                border-radius: 12px; 
+                text-align: center;
+            ">
+                <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 10px;">
+                    👁️ Your Current Custom Hero:
+                </p>
+                <img src="/uploads/{{ char.custom_hero }}" 
+                    alt="Custom hero" 
+                    style="max-width: 200px; max-height: 200px; border-radius: 12px;">
+                <div style="margin-top: 10px;">
+                    <form action="/remove-custom-hero/{{ char.id }}" method="post">
+                        <button type="submit" 
+                                style="
+                                    padding: 8px 18px;
+                                    background: rgba(239, 68, 68, 0.2);
+                                    border: 1px solid rgba(239, 68, 68, 0.4);
+                                    border-radius: 8px;
+                                    color: #f87171;
+                                    cursor: pointer;
+                                    font-size: 0.85rem;
+                                ">
+                            ↩️ Reset to Default
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </section>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="galleryModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                🖼️ 
+                <span id="modal-char-name">Character</span>
+                's Gallery
+            </h2>
+            <button class="close-modal" onclick="closeGalleryModal()">✕</button>
+        </div>
+        
+        <div class="modal-body">
+            <div class="modal-gallery-grid" id="modalArtGrid">
+                <!-- Artworks will be loaded here via JavaScript -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #94a3b8;">
+                    <div style="font-size: 3rem;">🎨</div>
+                    <p>Loading fan art...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p><a href="/">← Back to Character Vault</a></p>
+        <p>Data from genshin.jmp.blue API</p>
+        
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <span style="color: var(--accent); font-size: 0.9rem;">
+                👁️ {{ char.views }} views
+            </span> | 
+            <a href="/admin/cache" style="color: #64748b; font-size: 0.9rem; text-decoration: none; margin-left: 15px;">
+                ⚙️ Manage GIFs
+            </a> | 
+            <a href="/" style="color: #64748b; font-size: 0.9rem; text-decoration: none; margin-left: 15px;">
+                🏠 Home
+            </a> |
+            <a href="/random" style="color: #f59e0b; font-size: 0.9rem; text-decoration: none; margin-left: 15px;">
+                🎲 Random
+            </a>  |
+
+            <a href="/gallery" style="color: #f472b6; font-size: 0.85rem; text-decoration: none; margin-right: 15px;">
+        🖼️ Gallery
+            </a> |
+            <a href="/upload" style="color: #fb7185; font-size: 0.85rem; text-decoration: none; margin-right: 15px;">
+                ✏️ Upload Art
+            </a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='character.js') }}"></script>
+</body>
+</html>

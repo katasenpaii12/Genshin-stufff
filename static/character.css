@@ -1,0 +1,1024 @@
+/* ========== CHARACTER DETAIL PAGE STYLES ========== */
+
+/* Dynamic Theme Based on Element */
+.char-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg-start, #1a1a2e) 0%, #16213e 100%);
+}
+
+/* Element Themes */
+.anemo-theme { --accent: #80cbc4; --bg-start: #0d2818; }
+.pyro-theme { --accent: #ef9a5c; --bg-start: #2d1810; }
+.electro-theme { --accent: #b08fc2; --bg-start: #1a1025; }
+.cryo-theme { --accent: #72d4fa; --bg-start: #0a1929; }
+.hydro-theme { --accent: #72d4fd; --bg-start: #0a2537; }
+.geo-theme { --accent: #ffd780; --bg-start: #2d2510; }
+.dendro-theme { --accent: #a5cf83; --bg-start: #152d0d; }
+
+/* ========== HERO SECTION WITH SPLASH ART ========== */
+.hero-section {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-portrait {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 1;
+    filter: brightness(0.7);
+    min-height: 500px;  /* Ensure minimum height */
+}
+
+/* If image fails to load, show colored background */
+.hero-section:not(:has(img)) {
+    background: linear-gradient(135deg, var(--accent), transparent);
+}
+
+.hero-section {
+    position: relative;
+    height: 70vh;
+    min-height: 600px;  /* Increased from 500px */
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(180deg, var(--bg-start, #1a1a2e) 0%, var(--bg-start, #1a1a2e) 60%, #16213e 100%);
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(to top, var(--bg-start, #1a1a2e) 0%, transparent 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.back-btn:hover {
+    background: var(--accent);
+    transform: translateX(-5px);
+}
+
+.char-header {
+    color: white;
+}
+
+.char-title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, white, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.char-subtitle {
+    font-size: 1.3rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.char-meta {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* ========== INFO SECTIONS ========== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.info-section {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon {
+    font-style: normal;
+}
+
+/* Bio Section */
+.bio-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.bio-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+}
+
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.skill-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.skill-name {
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.skill-type {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--accent);
+    color: #000;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.skill-desc {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Constellations */
+.constellations-list {
+    display: grid;
+    gap: 15px;
+}
+
+.constellation-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border-left: 3px solid var(--accent);
+    transition: all 0.3s ease;
+}
+
+.constellation-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(5px);
+}
+
+.constellation-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 40px;
+}
+
+.constellation-name {
+    color: white;
+    font-size: 1.05rem;
+    margin-bottom: 5px;
+}
+
+.constellation-desc {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Gallery Placeholder */
+.gallery-placeholder {
+    text-align: center;
+    padding: 60px 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+}
+
+.gallery-placeholder p {
+    font-size: 1.3rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.subtext {
+    color: #64748b !important;
+    font-size: 1rem !important;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #64748b;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .char-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section {
+        height: 50vh;
+    }
+}
+
+/* ========== ANIMATED HERO IMAGE ========== */
+
+.hero-animated {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    z-index: 1;
+    animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Subtle floating animation for static images */
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.02); }
+}
+
+/* If it's actually a GIF, this adds extra life */
+.hero-animated:hover {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { filter: brightness(0.8) saturate(1); }
+    50% { filter: brightness(1) saturate(1.2); }
+}
+
+
+/* ========== GIPHY ANIMATED HERO ========== */
+
+.hero-gif {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    z-index: 1;
+    filter: brightness(0.85) saturate(1.1);
+}
+
+/* Fallback portrait styling */
+.hero-portrait {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    object-position: center center;
+    z-index: 1;
+    filter: brightness(0.8);
+}
+
+/* Hide fallback initially if we have a GIF */
+.hidden-initially {
+    display: none;
+}
+
+/* Subtle glow behind animated content */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, transparent 30%, var(--bg-start) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ========== HERO TOGGLE SWITCHER ========== */
+
+.hero-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px;
+    border-radius: 25px;
+    width: fit-content;
+    backdrop-filter: blur(10px);
+}
+
+.toggle-btn {
+    padding: 8px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.toggle-btn.active {
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent), black));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== VIEW COUNTER BADGE ========== */
+
+.view-counter {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    border-radius: 20px;
+    font-size: 0.95rem;
+    color: #818cf8;
+    backdrop-filter: blur(10px);
+    animation: viewPulse 3s ease-in-out infinite;
+}
+
+@keyframes viewPulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 20px 5px rgba(99, 102, 241, 0.3);
+    }
+}
+
+.view-counter strong {
+    color: #c7d2fe;
+    font-size: 1.1em;
+    font-weight: 800;
+}
+
+.hero-custom {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    z-index: 5; /* higher than .hero-gif and .hero-portrait (z-index: 1) */
+    filter: brightness(0.85);
+}
+
+
+/* ========== MODAL OVERLAY ========== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 0;
+    max-width: 90vw;
+    max-height: 85vh;
+    width: 900px;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(99, 102, 241, 0.2),
+        inset 0 0 60px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.modal-header {
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    background: rgba(15, 23, 42, 0.9);
+    z-index: 10;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-modal {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.2);
+    border: none;
+    color: #f87171;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    background: #ef4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    max-height: calc(85vh - 150px);
+}
+
+.modal-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 10px;
+}
+
+.modal-art-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s ease;
+}
+
+.modal-art-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    border-color: var(--accent, #ec4899);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.modal-art-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Action Buttons Overlay */
+.art-actions-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.modal-art-card:hover .art-actions-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-download {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+}
+
+.btn-download:hover {
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    transform: translateY(-2px)!important;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+}
+
+.btn-set-hero {
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    color: white;
+}
+
+.btn-set-hero:hover {
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+    transform: translateY(-2px)!important;
+    box-shadow: 0 5px 15px rgba(236, 72, 153, 0.4);
+}
+
+.btn-set-hero.is-active {
+    background: linear-gradient(135deg, #2c55e0, #3b82f6);
+    cursor: default;
+}
+
+.btn-set-hero.is-active::after {
+    content: '✓ Current';
+    margin-left: 5px;
+}
+
+/* Gallery Trigger Button */
+.gallery-trigger-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 35px;
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(244, 114, 182, 0.2));
+    border: 2px solid rgba(236, 72, 153, 0.4);
+    border-radius: 20px;
+    color: #c084fc;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-trigger-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(192, 132, 252, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.gallery-trigger-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.gallery-trigger-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    border-color: #a78bfa;
+    box-shadow: 0 15px 40px rgba(192, 132, 252, 0.3);
+}
+
+.btn-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+/* ========== AI LORE TRIVIA (Milestone 4!) ========== */
+
+/* Little glowing "AI" badge next to the section title */
+.ai-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+    border: 1px solid rgba(129, 140, 248, 0.5);
+    color: #818cf8;
+    text-transform: uppercase;
+    animation: aiGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes aiGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    50% { box-shadow: 0 0 15px 3px rgba(99, 102, 241, 0.4); }
+}
+
+/* The trivia facts card list */
+.trivia-list {
+    list-style: none;   /* remove default ugly bullets */
+    display: grid;
+    gap: 12px;
+    animation: triviaFadeIn 0.6s ease;
+}
+
+/* Each fact = a glassy card with the character's element color accent */
+.trivia-list li {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+/* CSS injects the star decoration - no HTML needed! */
+.trivia-list li::before {
+    content: '✦ ';
+    color: var(--accent);
+    font-weight: 800;
+}
+
+.trivia-list li:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent);
+}
+
+@keyframes triviaFadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer note: "📦 Loaded from cache" / "🤖 Fresh from the AI" */
+.trivia-note {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* Row under the facts: cache note + 🎲 reroll button */
+.trivia-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.trivia-actions .trivia-note {
+    margin-top: 0;   /* the row handles spacing now */
+}
+
+.trivia-reroll-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    border-radius: 20px;
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.trivia-reroll-btn:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* Loading state ("The Archons are thinking...") */
+.trivia-loading {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    animation: triviaPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes triviaPulse {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+}
+
+/* "Travelers are resting" card - amber & cozy, NOT scary red */
+.trivia-resting {
+    text-align: center;
+    padding: 30px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px dashed rgba(245, 158, 11, 0.4);
+    border-radius: 15px;
+    color: #fbbf24;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ========== 💬 ROLEPLAY CHAT (Milestone 4!) ========== */
+
+/* The message area */
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;   /* messages hug the bottom, like real chats */
+    gap: 10px;
+    height: 320px;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    scroll-behavior: smooth;     /* auto-scroll glides instead of jumping */
+}
+
+/* Welcome hint */
+.chat-welcome {
+    margin: auto;   /* in flexbox, auto margins center BOTH ways */
+    color: #64748b;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+/* Every bubble starts here */
+.chat-msg {
+    max-width: 75%;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-size: 1rem;
+    line-height: 1.6;
+    word-wrap: break-word;   /* long words can't break the layout */
+    animation: chatPop 0.3s ease;
+}
+
+/* YOU: right side, indigo traveler bubble */
+.chat-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(139, 92, 246, 0.35));
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    border-bottom-right-radius: 4px;   /* squared corner = speech "tail" */
+    color: #e0e7ff;
+}
+
+/* CHARACTER: left side, glassy with THEIR element color */
+.chat-msg.ai {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--accent);
+    border-bottom-left-radius: 4px;    /* tail on the other side */
+    color: #cbd5e1;
+}
+
+/* The "..." thinking bubble */
+.chat-msg.thinking {
+    color: #94a3b8;
+    animation: triviaPulse 1.5s ease-in-out infinite;   /* reuse! */
+}
+
+/* Quota exhausted card (same amber mood as trivia) */
+.chat-msg.resting {
+    align-self: center;
+    max-width: 100%;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px dashed rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+    text-align: center;
+}
+
+@keyframes chatPop {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Input row */
+.chat-input-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#chat-input {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Focus glow in the character's element color */
+#chat-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent), transparent, 70%);
+}
+
+#chat-input:disabled,
+#chat-send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Send button: gradient derived from --accent (recolors per character!) */
+#chat-send-btn {
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent), black));
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#chat-send-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--accent), transparent, 60%);
+}
+
+/* Mobile: bubbles get more room */
+@media (max-width: 768px) {
+    .chat-msg { max-width: 90%; }
+}
+
+/* ==========================================
+   ✨ GLOW-UP LAYER (character page)
+   ========================================== */
+
+/* #2 deeper background with an element-colored glow at the top */
+.char-page {
+    background:
+        radial-gradient(ellipse 80% 40% at 50% -10%, color-mix(in srgb, var(--accent, #6366f1) 22%, transparent), transparent 70%),
+        linear-gradient(180deg, var(--bg-start, #1a1a2e) 0%, #16213e 100%);
+    background-attachment: fixed;
+}
+
+/* #3 neon bloom under the hero name - colored by their element, per character */
+.char-title {
+    filter: drop-shadow(0 4px 30px color-mix(in srgb, var(--accent), transparent, 55%));
+}
+
+/* ==========================================
+   ✨ GLOW-UP LAYER 2 (dividers + scroll-reveal)
+   ========================================== */
+
+/* --- Genshin-style ✦ dividers between sections --- */
+.info-section { position: relative; }
+
+/* the glowing line */
+.info-section:not(:first-of-type)::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent), transparent, 45%), transparent);
+}
+
+/* the diamond in the middle of the line */
+.info-section:not(:first-of-type)::before {
+    content: '✦';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--accent);
+    font-size: 0.9rem;
+    text-shadow: 0 0 10px color-mix(in srgb, var(--accent), transparent, 40%);
+    z-index: 1;
+}
+
+/* --- Scroll-reveal: sections hide ONLY when JS added its flag first,
+       so visitors without JavaScript still see everything --- */
+.scroll-reveal-on .info-section {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.scroll-reveal-on .info-section.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+

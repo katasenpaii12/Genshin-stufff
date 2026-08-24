@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Genshin Impact Character Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Genshin Character Vault</h1>
+            <p class="subtitle">Your Personal Fan Art & Character Gallery</p>
+
+            <!-- NEW: Random Character Button -->
+            <div style="margin-top: 25px;">
+                <a href="/random" class="random-btn">
+                    🎲 Surprise Me!
+                    <span class="random-subtitle">Take me to a random character</span>
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_chars }}</div>
+                    <div>Total Characters</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="visible-count">{{ total_chars }}</div>
+                    <div>Showing</div>
+                </div>
+            </div>
+
+            <!-- Search Bar + Filters in ONE Row -->
+            <div class="controls-row">
+                <!-- Search Box with Dropdown -->
+                <div class="search-wrapper">
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="🔍 Search characters..."
+                        autocomplete="off"
+                        onkeyup="showSearchDropdown()"
+                        onfocus="showSearchDropdown()"
+                    >
+
+                    <!-- Dropdown Results Container -->
+                    <div id="search-dropdown" class="search-dropdown"></div>
+                </div>
+
+                <!-- Vision Dropdown -->
+                <select id="vision-select" class="filter-dropdown" onchange="applyFilters()">
+                    <option value="all">✨ All Visions</option>
+                    {% for vision in visions %}
+                    <option value="{{ vision }}">{{ vision }}</option>
+                    {% endfor %}
+                </select>
+
+                <!-- Rarity Dropdown -->
+                <select id="rarity-select" class="filter-dropdown" onchange="applyFilters()">
+                    <option value="all">⭐ All Rarities</option>
+                    <option value="5">⭐⭐⭐⭐⭐ 5-Star</option>
+                    <option value="4">⭐⭐⭐⭐ 4-Star</option>
+                </select>
+
+                <button onclick="resetAllFilters()" class="reset-all-btn">
+                    🔄 Reset
+                </button>
+            </div>
+        </header>
+
+        <!-- Character Grid -->
+        <!-- Character Grid -->
+<div class="grid" id="character-grid">
+    {% for char in characters %}
+    <div class="character-card" 
+         data-name="{{ char.name.lower() }}" 
+         data-vision="{{ char.vision }}" 
+         data-rarity="{{ char.rarity}}">
+        
+        <!-- Link wraps only the clickable area -->
+        <a href="/character/{{ char.id }}" class="card-link">
+            <img src="{{ char.image }}" 
+                 alt="{{ char.name }} icon"
+                 class="char-icon"
+                 onerror="this.src='https://via.placeholder.com/100?text=🎭'">
+            <div class="char-name">{{ char.name }}</div>
+        </a>
+        
+        <span class="vision-badge vision-{{ char.vision }}">
+            {{ char.vision }}
+        </span>
+        <div class="rarity">{{ '⭐' * char.rarity }}</div>
+        <p class="weapon-text">{{ char.weapon }}</p>
+        
+    </div>
+    {% endfor %}
+</div>
+
+        <!-- No Results Message (hidden by default) -->
+        <div id="no-results" class="no-results" style="display: none;">
+            <p>😢 No characters found matching your search...</p>
+            <button onclick="resetFilters()" class="reset-btn">Reset Filters</button>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ using Python & Flask | Phase 2 Complete!</p>
+            <p style="font-size: 0.85rem; margin-top: 10px;">
+                Data from genshin.jmp.blue API | {{ total_chars }} Characters Loaded!
+            </p>
+
+            <!-- Admin Link (Subtle!) -->
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="/admin/cache" 
+                style="color: #64748b; font-size: 0.8rem; text-decoration: none; transition: color 0.3s;"
+                onmouseover="this.style.color='#818cf8'"
+                onmouseout="this.style.color='#64748b'">
+                    ⚙️ Manage GIF Cache (Admin)
+                </a>
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="/gallery" style="color: #f472b6; font-size: 0.85rem; text-decoration: none; margin-right: 15px;">
+                    🖼️ Gallery
+                </a>
+                <a href="/upload" style="color: #fb7185; font-size: 0.85rem; text-decoration: none; margin-right: 15px;">
+                    ✏️ Upload Art
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
